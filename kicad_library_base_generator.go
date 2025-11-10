@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 
@@ -17,6 +18,18 @@ var baseGeneratorCmd = &cobra.Command{
 		libDir := args[0]
 		packages3d := args[1]
 		output := args[2]
+
+		libTag, err := gitTag(libDir)
+		if err != nil {
+			return err
+		}
+		modelTag, err := gitTag(packages3d)
+		if err != nil {
+			return err
+		}
+		if libTag != modelTag {
+			return fmt.Errorf("git tags mismatch: %s != %s", libTag, modelTag)
+		}
 
 		_ = os.RemoveAll(output)
 
@@ -38,6 +51,7 @@ var baseGeneratorCmd = &cobra.Command{
 
 			libFile := &LibraryFile{
 				Name:       pkgName,
+				Version:    libTag,
 				ModelsPath: "${KIPRJMOD}/Base.3dmodels",
 				Env:        []string{"KICAD9_3DMODEL_DIR:" + packages3d},
 			}
@@ -70,4 +84,14 @@ var baseGeneratorCmd = &cobra.Command{
 		}
 		return nil
 	},
+}
+
+func gitTag(dir string) (string, error) {
+	git := exec.Command("git", "describe", "--exact-match", "--tags")
+	git.Dir = dir
+	tag, err := git.Output()
+	if err != nil {
+		return "", err
+	}
+	return strings.TrimSpace(string(tag)), nil
 }

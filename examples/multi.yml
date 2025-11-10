@@ -1,4 +1,5 @@
 name: MultiExample
+version: 0.0.1
 outputModelsPath: "${KIPRJMOD}/MultiExample.3dmodels"
 symbols:
   - file: ./examples/multi/symbols/ESP32-C3_SUPERMINI_TH.kicad_sym

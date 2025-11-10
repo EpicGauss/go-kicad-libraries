@@ -16,6 +16,7 @@ type FootprintInput struct {
 
 type LibraryFile struct {
 	Name            string           `yaml:"name"`
+	Version         string           `yaml:"version"`
 	ModelsPath      string           `yaml:"outputModelsPath"`
 	BaseFootprints  string           `yaml:"baseFootprints"`
 	Symbols         []SymbolInput    `yaml:"symbols"`

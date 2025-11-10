@@ -147,7 +147,7 @@ func build(library *LibraryFile, destinationFolder, temp string) error {
 		return err
 	}
 
-	compress := exec.Command("tar", "-C", destinationFolder, "-cvzf", filepath.Join(destinationFolder, fmt.Sprintf("%s.tar.gz", library.Name)), fmt.Sprintf("%s.kicad_sym", library.Name), fmt.Sprintf("%s.pretty", library.Name), fmt.Sprintf("%s.3dmodels", library.Name))
+	compress := exec.Command("tar", "-C", destinationFolder, "-cvzf", filepath.Join(destinationFolder, fmt.Sprintf("%s-%s.tar.gz", library.Name, library.Version)), fmt.Sprintf("%s.kicad_sym", library.Name), fmt.Sprintf("%s.pretty", library.Name), fmt.Sprintf("%s.3dmodels", library.Name))
 	compress.Stdout = os.Stdout
 	compress.Stderr = os.Stderr
 	return compress.Run()
