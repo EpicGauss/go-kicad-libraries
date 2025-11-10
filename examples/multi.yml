@@ -1,0 +1,13 @@
+name: MultiExample
+outputModelsPath: "${KIPRJMOD}/MultiExample.3dmodels"
+symbols:
+  - file: ./examples/multi/symbols/ESP32-C3_SUPERMINI_TH.kicad_sym
+    footprints:
+      - ESP32-C3_SUPERMINI_TH:./examples/multi/footprints/
+    env:
+      - KIPRJMOD:./examples/multi/
+  - file: ./examples/multi/symbols/TMC2209_SILENTSTEPSTICK.kicad_sym
+    footprints:
+      - TMC2209_SILENTSTEPSTICK:./examples/multi/footprints/
+    env:
+      - KIPRJMOD:./examples/multi/
